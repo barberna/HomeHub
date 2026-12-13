@@ -1,7 +1,7 @@
 # HomeHub
 HomeHub is a full-stack household account portal built with React, TypeScript, Express, and PostgreSQL. It provides one-time administrator setup, authentication, household account management, session revocation, and administrator password recovery through Better Auth.
 
-The project’s long-term goal is to provide a central dashboard for self-hosted household services. The current version implements the account-management foundation; service integrations remain planned work. HomeHub currently runs locally and is under active development.
+The project’s long-term goal is to provide a central dashboard for self-hosted household services. The current version implements the account-management foundation; the Jellyfin dashboard displays sample data. HomeHub currently runs locally and is under active development.
 
 The project began as a frontend prototype. The account system now uses a real backend and database. This repository is under active development and is not yet a verified production release.
 
@@ -16,13 +16,13 @@ The project began as a frontend prototype. The account system now uses a real ba
 | Access control                             | Protected frontend routes and Better Auth's server-side administrator operations; public sign-up disabled                               |
 | API safeguards                             | Helmet headers, setup origin/header checks, setup rate limiting, and database-backed authentication rate limiting                       |
 | Database                                   | Prisma schema and SQL migrations; separate application and migration roles; PostgreSQL Docker Compose configuration                     |
-| Automated checks                           | Frontend/component tests, backend unit tests, and separate database integration tests; current failures are documented below            |
+| Automated checks                           | Frontend/component tests, backend unit tests, and separate database integration tests            |
 
 Member recovery is handled by an administrator. Email recovery is restricted to administrators. No pre-created demo accounts are supplied by the current authentication system.
 
 ## Roadmap
 
-The Following list is a roadmap of features to be added to HomeHub as development continues:
+Track work in [GitHub Issues](https://github.com/barberna/HomeHub/issues). See [the contributor guide](AGENTS.md) for ownership and review rules. Future integrations include the following.
 
 - Notion-style tasks and calendar dashboard.
 - Nextcloud, and nextcloud storage summaries and file listings.
@@ -32,8 +32,6 @@ The Following list is a roadmap of features to be added to HomeHub as developmen
 - Local AI chat and model availability.
 - Hosted Media and music server
 
-
-The next release milestone is to implement HomeHubs first feature
 
 ## Architecture
 
@@ -56,13 +54,16 @@ Vite proxies `/api` to the local Express server during development. A deployed i
 
 ```text
 client/
-  src/                React pages, components, routing, services, and tests
+  src/features/       Pages, API helpers and tests grouped by feature
+  src/shared/         Layout, routing, UI, API and common types
   public/             Static browser assets
   index.html          Browser entry point
   vite.config.ts      Frontend dev server and test configuration
   package.json        Frontend scripts and dependencies
 server/
-  src/                Express API, authentication, setup, and middleware
+  src/features/       Jellyfin routes, service and fixtures
+  src/setup/          Initial administrator setup and tests
+  src/lib/            Authentication, email and Prisma
   prisma/             Database schema and versioned migrations
   tests/              Database integration tests
   package.json        Backend scripts and dependencies
@@ -168,23 +169,9 @@ There are no implemented HomeHub API endpoints for AI, storage, Notion, monitori
 
 ## Validation
 
-```sh
-npm run build
-npm run build:server
-npm run lint
-npm run test:server
-npm test
-```
+Run `npm run verify` from the repository root after installing dependencies. Pull requests into Working and main run the same command with Node.js 24. It checks lint, formatting of the refactored Jellyfin code and app tests, both TypeScript builds, client tests and server unit tests. The Prisma client is tracked. Regenerate it when the schema changes.
 
-Review results on September 16, 2026:
-
-- Frontend and backend builds passed.
-- Backend unit tests: 10 passed.
-- Frontend tests: 29 passed.
-- Lint completed with 2 warnings.
-- Database integration tests and deployed behavior were not verified in this review.
-
-Frontend tests now run from the client workspace and only collect client/src tests. Backend tests remain separate. Frontend unit tests cover authentication service behavior, including sign-in, sign-out, user management, session revocation, and administrator password recovery requests. These tests mock Better Auth responses to verify request parameters, returned data, and error handling. Backend unit tests and database integration tests run separately.
+The Jellyfin dashboard uses mock responses for stats, continue watching and recently added media. These checks do not establish live connectivity.
 
 Database integration tests cover setup rollback/concurrency and administrator password recovery. They require an isolated `homehub_test` database on `127.0.0.1:5434`, provisioned roles/migrations, and `server/.env.test` containing `TEST_APP_DATABASE_PASSWORD` and `TEST_MIGRATOR_DATABASE_PASSWORD`. The test Compose file also requires `TEST_POSTGRES_PASSWORD`. These tests modify test accounts and setup state; use a dedicated test database.
 
@@ -198,7 +185,7 @@ npx vitest run --config vitest.integration.config.ts
 ## Branches and releases
 
 - `Feature`: preserve the broader prototype as a reference for future integrations.
-- `working`: integrate and validate the subset intended for the next release.
+- `Working`: integrate and validate the subset intended for the next release.
 - `main`: reviewed release commits used by the server checkout.
 
 ## Portfolio

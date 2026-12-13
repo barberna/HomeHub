@@ -25,7 +25,9 @@
     "test:client": "npm run test --workspace=client --",
     "test:server": "npm run test --workspace=server --",
     "test:watch": "npm run test:watch --workspace=client",
-    "preview": "npm run preview --workspace=client --"
+    "preview": "npm run preview --workspace=client --",
+    "verify": "npm run lint && npm run format:features && npm run build:all && npm run test:client && npm run test:server",
+    "format:features": "prettier --check --end-of-line auto \"client/src/features/jellyfin/*.{ts,tsx}\" \"server/src/features/**/*.ts\" client/src/App.test.tsx server/src/app.test.ts"
   },
   "devDependencies": {
     "prettier": "^3.9.6"
