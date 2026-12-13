@@ -9,12 +9,7 @@ vi.mock('./lib/auth.js', () => ({
 
 // Supply an Express-compatible handler for the mocked authentication.
 vi.mock('better-auth/node', () => ({
-  toNodeHandler: () =>
-    (
-      _req: unknown,
-      _res: unknown,
-      next: () => void,
-    ) => next(),
+  toNodeHandler: () => (_req: unknown, _res: unknown, next: () => void) => next(),
 }));
 
 // Prevent setup routes from loading their database dependencies.
@@ -57,8 +52,11 @@ describe('Jellyfin mock lists', () => {
     const { body } = await request(createApp()).get('/api/jellyfin/continue-watching').expect(200);
     expect(body.Items).toHaveLength(2);
     expect(body.Items[0]).toMatchObject({
-      Id: 'Mock-1', Name: 'Terminator', Type: 'Movie',
-      RunTimeTicks: 8800000000, UserData: { PlaybackPositionTicks: 32000000000 },
+      Id: 'Mock-1',
+      Name: 'Terminator',
+      Type: 'Movie',
+      RunTimeTicks: 8800000000,
+      UserData: { PlaybackPositionTicks: 32000000000 },
     });
   });
 

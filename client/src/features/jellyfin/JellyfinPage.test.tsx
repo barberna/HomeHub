@@ -8,7 +8,10 @@ function renderLibrary(resume: unknown[], recent: unknown[], status = 200) {
     '/api/jellyfin/continue-watching': { Items: resume },
     '/api/jellyfin/recently-added': { Items: recent },
   };
-  vi.stubGlobal('fetch', vi.fn(async (url: string) => Response.json(replies[url], { status })));
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (url: string) => Response.json(replies[url], { status })),
+  );
   return render(<JellyfinDashboard />);
 }
 
@@ -47,6 +50,6 @@ describe('Jellyfin dashboard', () => {
     });
     render(<JellyfinDashboard />).unmount();
     expect(signals).toHaveLength(3);
-    expect(signals.every(signal => signal.aborted)).toBe(true);
+    expect(signals.every((signal) => signal.aborted)).toBe(true);
   });
 });
