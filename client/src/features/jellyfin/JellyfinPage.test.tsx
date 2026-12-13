@@ -36,6 +36,23 @@ describe('Jellyfin dashboard', () => {
     expect(screen.getByRole('progressbar', { name: 'First playback progress' })).toHaveValue(100);
   });
 
+  it.each([
+    { runtime: 3, expected: 67 },
+    { runtime: 0, expected: 0 },
+    { runtime: undefined, expected: 0 },
+  ])(
+    'shows $expected% playback for 2 ticks with runtime $runtime',
+    async ({ runtime, expected }) => {
+      renderLibrary(
+        [{ Id: '1', Name: 'First', RunTimeTicks: runtime, UserData: { PlaybackPositionTicks: 2 } }],
+        [],
+      );
+      const progress = await screen.findByRole('progressbar', { name: 'First playback progress' });
+      expect(progress).toHaveValue(expected);
+      expect(screen.queryByText('No media to show yet.')).toBeNull();
+    },
+  );
+
   it('reports an unavailable server without claiming the library is empty', async () => {
     renderLibrary([], [], 503);
     expect(await screen.findByRole('alert')).toHaveTextContent('503');

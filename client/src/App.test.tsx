@@ -1,5 +1,5 @@
 import { screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { describe, expect, it, beforeEach, vi } from 'vitest';
 import App from './App';
 import { renderWithProviders } from './test/testUtils';
@@ -21,6 +21,7 @@ const authMock = vi.hoisted(() => ({
 vi.mock('./features/auth/auth-client', () => ({
   authClient: {
     useSession: authMock.useSession,
+    admin: { listUsers: async () => ({ data: { users: [] }, error: null }) },
   },
 }));
 
@@ -36,6 +37,36 @@ beforeEach(() => {
 });
 
 describe('route protection and navigation', () => {
+  it('redirects a signed-out visitor before requesting any Jellyfin data', async ({
+    onTestFinished,
+  }) => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    onTestFinished(() => {
+      vi.unstubAllGlobals();
+    });
+
+    renderWithProviders(<App />, '/jellyFin');
+    expect(await screen.findByRole('heading', { name: 'Sign in to HomeHub' })).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('allows an administrator to register members', async () => {
+    authMock.useSession.mockReturnValue({
+      data: { user: { ...normalUser, role: 'admin' } },
+      isPending: false,
+      error: null,
+      refetch: authMock.refetch,
+    });
+    renderWithProviders(
+      <QueryClientProvider client={new QueryClient()}>
+        <App />
+      </QueryClientProvider>,
+      '/admin/register',
+    );
+    expect(await screen.findByRole('heading', { name: 'Register User' })).toBeInTheDocument();
+  });
+
   it('redirects a member away from the admin page', async () => {
     authMock.useSession.mockReturnValue({
       data: {
