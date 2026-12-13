@@ -52,3 +52,20 @@ describe('GET /api/health', () => {
     });
   });
 });
+describe('Jellyfin mock lists', () => {
+  it('returns playback information for unfinished movies', async () => {
+    const { body } = await request(createApp()).get('/api/jellyfin/continue-watching').expect(200);
+    expect(body.Items).toHaveLength(2);
+    expect(body.Items[0]).toMatchObject({
+      Id: 'Mock-1', Name: 'Terminator', Type: 'Movie',
+      RunTimeTicks: 8800000000, UserData: { PlaybackPositionTicks: 32000000000 },
+    });
+  });
+
+  it('returns recent media in display order', async () => {
+    const { body } = await request(createApp()).get('/api/jellyfin/recently-added').expect(200);
+    expect(body.Items).toHaveLength(4);
+    expect(body.Items[0]).toEqual({ Id: 'recent-1', Name: 'Oppenheimer', type: 'Movie' });
+    expect(body.Items[1]).toMatchObject({ Id: 'recent-2', type: 'Episode' });
+  });
+});
