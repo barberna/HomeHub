@@ -22,7 +22,7 @@ Member recovery is handled by an administrator. Email recovery is restricted to 
 
 ## Roadmap
 
-Track work in [GitHub Issues](https://github.com/barberna/HomeHub/issues). See [the contributor guide](AGENTS.md) for ownership and review rules. Future integrations include the following.
+Track work in [GitHub Issues](https://github.com/barberna/HomeHub/issues). Project members can view priorities on the [HomeHub Development board](https://github.com/users/barberna/projects/1). See [the contributor guide](AGENTS.md) for ownership and review rules. Future integrations include the following.
 
 - Notion-style tasks and calendar dashboard.
 - Nextcloud, and nextcloud storage summaries and file listings.
