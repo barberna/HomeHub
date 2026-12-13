@@ -24,7 +24,7 @@ const authMock = vi.hoisted(() => ({
 }));
 
 // Replace your browser and client during this test file only.
-vi.mock('./lib/auth-client', () => ({
+vi.mock('./features/auth/auth-client', () => ({
   authClient: {
     useSession: authMock.useSession,
   },

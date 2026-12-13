@@ -5,7 +5,7 @@ import { errorHandler } from './middleware/errorHandler.js';
 import { toNodeHandler } from 'better-auth/node';
 import { auth } from './lib/auth.js';
 import { setupRouter } from './setup/setup-router.js';
-import jellyfinRouter from './routes/jellyfin-router.js';
+import jellyfinRouter from './features/jellyfin/jellyfin.routes.js';
 import { createProxyMiddleware } from 'http-proxy-middleware';
 
 function createApp() {

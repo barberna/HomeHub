@@ -1,4 +1,4 @@
-import type { ServiceDefinition, UserRole } from '../types/domain';
+import type { ServiceDefinition, UserRole } from '../shared/types/domain';
 import { appConfig, routes } from './appConfig';
 
 export interface NavigationItem {

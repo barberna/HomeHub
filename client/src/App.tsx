@@ -1,19 +1,19 @@
 /** App declares the route tree; pages stay separate from authentication and shell mechanics. */
 import { Navigate, Route, Routes } from 'react-router-dom';
-import { AppShell } from './components/layout/AppShell';
-import { AdminRoute, ProtectedRoute } from './components/routing/RouteGuards';
+import { AppShell } from './shared/layout/AppShell';
+import { AdminRoute, ProtectedRoute } from './shared/routing/RouteGuards';
 import { routes } from './config/appConfig';
-import { DashboardPage } from './pages/DashboardPage';
-import { HelpPage } from './pages/HelpPage';
-import { LoginPage } from './pages/LoginPage';
-import { ProfilePage } from './pages/ProfilePage';
-import { ServicesPage } from './pages/ServicesPage';
-import { ForbiddenPage, NotFoundPage } from './pages/system/SystemPages';
-import { AdminLoginPage } from './pages/adminSetupPage'
-import { CreateMemberPage } from './pages/CreateMemberPage';
-import { ResetPasswordPage } from './pages/resetPasswordPage';
+import { DashboardPage } from './features/dashboard/DashboardPage';
+import { HelpPage } from './features/help/HelpPage';
+import { LoginPage } from './features/auth/LoginPage';
+import { ProfilePage } from './features/profile/ProfilePage';
+import { ServicesPage } from './features/services/ServicesPage';
+import { ForbiddenPage, NotFoundPage } from './shared/routing/SystemPages';
+import { AdminLoginPage } from './features/setup/AdminSetupPage'
+import { CreateMemberPage } from './features/members/CreateMemberPage';
+import { ResetPasswordPage } from './features/auth/ResetPasswordPage';
 
-import JellyfinDashboard from './pages/JellyFinPage';
+import JellyfinDashboard from './features/jellyfin/JellyfinPage';
 
 export default function App() {
   return (
