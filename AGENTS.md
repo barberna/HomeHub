@@ -10,6 +10,16 @@ Read this guide before editing. See README.md for setup and architecture. GitHub
 - Server work belongs in `server/src/features/<feature>/` or the existing `server/src/setup/` module. Keep HTTP handling separate from service calls and fixtures. Preserve route order, response shapes and access checks.
 - The primary agent coordinates shared routing, app entry points, lockfiles, database changes, CI and integration. Never edit generated Prisma code by hand. Keep credentials, household data and private logs out of commits and GitHub.
 
+## Specialist review
+
+The primary agent checks all three areas on every issue. Assign the relevant specialist when a change affects that area. These are task roles, not persistent background processes.
+
+- **Database specialist** owns changes to `server/prisma/`, `database/bootstrap/`, database clients and persistence logic. Review data integrity, privileges, compatibility and recovery before changing the schema. Test migrations on an isolated database and document rollback or recovery steps. Never migrate a live database as part of CI.
+- **Security reviewer** works independently from the implementer. Review changes to authentication, authorization, request handling, integrations, dependencies, secrets and workflows. Check server-side access control and negative test cases. Report sensitive findings privately. The implementer addresses findings and the reviewer verifies fixes.
+- **Documentation specialist** compares the final diff with the README, setup instructions, API notes and examples. Update affected documentation in the same pull request and give the primary agent a concise issue handoff. Keep task history out of the repo.
+
+Before requesting review, the primary agent records QA, database, security and documentation outcomes in the pull request. For each, state what was checked, what remains open or why it was outside scope. Call out any missing review. Resolve blocking findings before recommending a merge.
+
 ## Readability and review
 
 - Use descriptive names, direct control flow and small functions with a clear purpose. Use PascalCase for React components and camelCase for functions and hooks. Give exported data contracts explicit types. Narrow unknown values before use.

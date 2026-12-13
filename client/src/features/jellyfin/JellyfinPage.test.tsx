@@ -36,6 +36,14 @@ describe('Jellyfin dashboard', () => {
     expect(screen.getByRole('progressbar', { name: 'First playback progress' })).toHaveValue(100);
   });
 
+  it('shows only Recently Added when Continue Watching is empty', async () => {
+    renderLibrary([], [{ Id: '1', Name: 'New arrival' }]);
+    expect(await screen.findByText('New arrival')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Recently Added' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Continue Watching' })).toBeNull();
+    expect(screen.queryByText('No media to show yet.')).toBeNull();
+  });
+
   it.each([
     { runtime: 3, expected: 67 },
     { runtime: 0, expected: 0 },

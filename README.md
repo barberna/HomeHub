@@ -165,6 +165,10 @@ Root commands remain available: `npm run build` builds the client, `npm run buil
 | `POST /api/setup/complete` | Create the initial administrator                                                        |
 | `GET /api/health`          | Process health response; does not check database or email readiness                     |
 
+The Jellyfin dashboard reads sample responses from `GET /api/jellyfin/stats`, `GET /api/jellyfin/continue-watching` and `GET /api/jellyfin/recently-added`.
+
+**Deployment caution.** Mock mode applies to dashboard data only. The separate streaming proxy can reach a configured Jellyfin service. Keep this development setup isolated until server-side access checks have been reviewed and tested.
+
 There are no implemented HomeHub API endpoints for AI, storage, Notion, monitoring, or Pi-hole yet.
 
 ## Validation
